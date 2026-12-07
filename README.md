@@ -1,13 +1,13 @@
 # 👋 Hola
 
 <!-- Reemplaza assets/banner.svg por tu render de Blender (PNG, GIF o WebP) cuando lo tengas -->
-<img src="assets/banner.svg" alt="I'm Kevin — Front-end Developer" width="100%">
+<img src="assets/banner.svg" alt="I'm Kevin — Self-taught Developer" width="100%">
 
 <br>
 
 ## 🧑‍💻 Sobre mí
 
-Desarrollador autodidacta de México. Me apasiona el desarrollo front-end, aprender lenguajes de sistemas como C++ y Rust, y el modelado 3D en Blender.
+Desarrollador autodidacta de México. Me gusta construir cosas en distintas áreas: desde la web con React y Next.js, hasta lenguajes de sistemas como C++ y Rust, y el modelado 3D en Blender.
 
 - 🌎 Vivo en México
 - 🌱 Actualmente profundizando en Rust, React y Next.js
