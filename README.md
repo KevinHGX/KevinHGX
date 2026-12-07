@@ -1,24 +1,42 @@
-### Hola, soy Kevin 👋
+# 👋 Hola
 
-Desarrollador autodidacta de México. Me interesa el desarrollo front-end, el modelado 3D y resolver acertijos.
-
-<br>
-
-**Stack**
-
-![TypeScript](https://img.shields.io/badge/TypeScript-111?style=flat-square&logo=typescript&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-111?style=flat-square&logo=javascript&logoColor=white)
-![C](https://img.shields.io/badge/C-111?style=flat-square&logo=c&logoColor=white)
-![C++](https://img.shields.io/badge/C++-111?style=flat-square&logo=cplusplus&logoColor=white)
-![Rust](https://img.shields.io/badge/Rust-111?style=flat-square&logo=rust&logoColor=white)
-![React](https://img.shields.io/badge/React-111?style=flat-square&logo=react&logoColor=white)
-![Next.js](https://img.shields.io/badge/Next.js-111?style=flat-square&logo=nextdotjs&logoColor=white)
-
-**Herramientas**
-
-![Zed](https://img.shields.io/badge/Zed-111?style=flat-square&logo=zedindustries&logoColor=white)
-![Blender](https://img.shields.io/badge/Blender-111?style=flat-square&logo=blender&logoColor=white)
+<!-- Reemplaza assets/banner.svg por tu render de Blender (PNG, GIF o WebP) cuando lo tengas -->
+<img src="assets/banner.svg" alt="I'm Kevin — Front-end Developer" width="100%">
 
 <br>
 
-[CodePen](https://codepen.io/kevinhgx) · [YouTube](https://www.youtube.com/channel/UCWum2bBqzFHcX_lV_UCJdgg) · [HackerRank](https://www.hackerrank.com/crackersystemkb) · [LeetCode](https://leetcode.com/KevinHGX/) · [kevinbadillomora@gmail.com](mailto:kevinbadillomora@gmail.com)
+## 🧑‍💻 Sobre mí
+
+Desarrollador autodidacta de México. Me apasiona el desarrollo front-end, aprender lenguajes de sistemas como C++ y Rust, y el modelado 3D en Blender.
+
+- 🌎 Vivo en México
+- 🌱 Actualmente profundizando en Rust, React y Next.js
+- 🧩 Me encanta resolver acertijos y problemas de algoritmos
+- 🎨 En mis ratos libres modelo y animo en Blender
+- 📫 Contáctame en **[kevinbadillomora@gmail.com](mailto:kevinbadillomora@gmail.com)**
+
+<br>
+
+## 🔧 Tecnologías
+
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![C](https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white)
+![C++](https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
+![Rust](https://img.shields.io/badge/Rust-B7410E?style=for-the-badge&logo=rust&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
+
+## 🛠️ Herramientas
+
+![Zed](https://img.shields.io/badge/Zed-084CCF?style=for-the-badge&logo=zedindustries&logoColor=white)
+![Blender](https://img.shields.io/badge/Blender-E87D0D?style=for-the-badge&logo=blender&logoColor=white)
+
+<br>
+
+## 🌐 Encuéntrame en
+
+[![CodePen](https://img.shields.io/badge/CodePen-000000?style=for-the-badge&logo=codepen&logoColor=white)](https://codepen.io/kevinhgx)
+[![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/channel/UCWum2bBqzFHcX_lV_UCJdgg)
+[![HackerRank](https://img.shields.io/badge/HackerRank-2EC866?style=for-the-badge&logo=hackerrank&logoColor=white)](https://www.hackerrank.com/crackersystemkb)
+[![LeetCode](https://img.shields.io/badge/LeetCode-FFA116?style=for-the-badge&logo=leetcode&logoColor=black)](https://leetcode.com/KevinHGX/)
