@@ -9,7 +9,8 @@
 #    make help                 muestra todos los comandos
 # ============================================================
 
-CC      := gcc
+# Compilador (para usar otro: make CC=gcc)
+CC      := clang
 STD     := c17
 CFLAGS  := -std=$(STD) -Wall -Wextra -Wpedantic -g
 LDLIBS  := -lm
@@ -25,7 +26,7 @@ BIN     := $(BUILD)/$(NAME)
 BIN_DBG := $(BUILD)/$(NAME)-debug
 
 .DEFAULT_GOAL := run
-.PHONY: run build debug gdb valgrind save list clean help
+.PHONY: run build debug gdb lldb valgrind save list clean help
 
 # --- Compilar y ejecutar ------------------------------------
 
@@ -47,9 +48,12 @@ debug: $(BIN_DBG)
 $(BIN_DBG): $(SRC) | $(BUILD)
 	$(CC) $(CFLAGS) $(SAN) $< -o $@ $(LDLIBS)
 
-# Depurador paso a paso
+# Depurador paso a paso (gdb en Linux/WSL, lldb en Mac)
 gdb: $(BIN)
 	gdb --args ./$(BIN) $(ARGS)
+
+lldb: $(BIN)
+	lldb -- ./$(BIN) $(ARGS)
 
 # Revisa fugas de memoria (solo Linux / WSL)
 valgrind: $(BIN)
@@ -81,10 +85,12 @@ clean:
 help:
 	@echo "make                         compila y ejecuta main.c"
 	@echo "make debug                   ejecuta con detector de errores de memoria"
-	@echo "make gdb                     abre el depurador"
+	@echo "make gdb                     abre el depurador gdb"
+	@echo "make lldb                    abre el depurador lldb (Mac)"
 	@echo "make valgrind                busca fugas de memoria"
 	@echo "make save NOMBRE=cap1-01     guarda main.c en $(EJ_DIR)/"
 	@echo "make list                    lista los ejercicios guardados"
 	@echo "make run SRC=$(EJ_DIR)/x.c  ejecuta un ejercicio guardado"
 	@echo "make ARGS=\"a b c\"            pasa argumentos al programa"
+	@echo "make CC=gcc                  compila con gcc en vez de clang"
 	@echo "make clean                   borra los ejecutables"
