@@ -29,6 +29,9 @@ ifeq ($(OS),Windows_NT)
   SAN    := -fsanitize=address
   win     = $(subst /,\,$1)
   RUN     = $(call win,$1)
+  # Con clang de LLVM (MSVC), el detector necesita su DLL en el PATH
+  ASAN_DIR = $(subst /,\,$(shell $(CC) -print-resource-dir))\lib\windows
+  RUN_DBG = set "PATH=$(ASAN_DIR);%PATH%" && $(call win,$1)
   MKDIR   = if not exist $(call win,$1) mkdir $(call win,$1)
   RMDIR   = if exist $(call win,$1) rmdir /s /q $(call win,$1)
   COPY    = copy /Y $(call win,$1) $(call win,$2) >nul
@@ -38,6 +41,7 @@ else
   LDLIBS := -lm
   SAN    := -fsanitize=address,undefined -fno-omit-frame-pointer
   RUN     = ./$1
+  RUN_DBG = ./$1
   MKDIR   = mkdir -p $1
   RMDIR   = rm -rf $1
   COPY    = cp $1 $2
@@ -65,13 +69,16 @@ $(BIN): $(SRC) | $(BUILD)
 # Detecta accesos fuera de un arreglo, memoria mal usada, etc.
 debug: $(BIN_DBG)
 	@echo $(LINEA)
-	@$(call RUN,$(BIN_DBG)) $(ARGS)
+	@$(call RUN_DBG,$(BIN_DBG)) $(ARGS)
 
 $(BIN_DBG): $(SRC) | $(BUILD)
 	$(CC) $(CFLAGS) $(SAN) $< -o $@ $(LDLIBS)
 
 # Depuradores paso a paso
 gdb: $(BIN)
+ifeq ($(OS),Windows_NT)
+	$(error Con clang de LLVM en Windows usa make lldb: gdb no lee su informacion de depuracion)
+endif
 	gdb --args $(call RUN,$(BIN)) $(ARGS)
 
 lldb: $(BIN)
