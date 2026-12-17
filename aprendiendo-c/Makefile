@@ -26,6 +26,8 @@ LINEA   := ----------------------------------------
 ifeq ($(OS),Windows_NT)
   EXE    := .exe
   LDLIBS :=
+  # Usa el linker de Microsoft (firmado); Smart App Control puede bloquear lld-link.exe
+  LDFLAGS := -fuse-ld=link
   SAN    := -fsanitize=address
   win     = $(subst /,\,$1)
   RUN     = $(call win,$1)
@@ -39,6 +41,7 @@ ifeq ($(OS),Windows_NT)
 else
   EXE    :=
   LDLIBS := -lm
+  LDFLAGS :=
   SAN    := -fsanitize=address,undefined -fno-omit-frame-pointer
   RUN     = ./$1
   RUN_DBG = ./$1
@@ -64,7 +67,7 @@ run: $(BIN)
 build: $(BIN)
 
 $(BIN): $(SRC) | $(BUILD)
-	$(CC) $(CFLAGS) $< -o $@ $(LDLIBS)
+	$(CC) $(CFLAGS) $< -o $@ $(LDFLAGS) $(LDLIBS)
 
 # Detecta accesos fuera de un arreglo, memoria mal usada, etc.
 debug: $(BIN_DBG)
@@ -72,7 +75,7 @@ debug: $(BIN_DBG)
 	@$(call RUN_DBG,$(BIN_DBG)) $(ARGS)
 
 $(BIN_DBG): $(SRC) | $(BUILD)
-	$(CC) $(CFLAGS) $(SAN) $< -o $@ $(LDLIBS)
+	$(CC) $(CFLAGS) $(SAN) $< -o $@ $(LDFLAGS) $(LDLIBS)
 
 # Depuradores paso a paso
 gdb: $(BIN)
